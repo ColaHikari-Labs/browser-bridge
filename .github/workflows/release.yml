@@ -14,11 +14,11 @@ jobs:
       matrix:
         include:
           - target: bun-darwin-arm64
-            os: macos-14
+            os: ubuntu-latest
             asset: bb-darwin-arm64
-            smoke: true
+            smoke: false
           - target: bun-darwin-x64
-            os: macos-14
+            os: ubuntu-latest
             asset: bb-darwin-x64
             smoke: false
           - target: bun-linux-x64
