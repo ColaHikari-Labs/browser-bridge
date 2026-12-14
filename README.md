@@ -146,7 +146,8 @@ node bb.mjs status    # 源码模式直跑，无需先编译
 
 推 `v*` tag 触发 `.github/workflows/release.yml`：矩阵编译
 darwin-arm64 / darwin-x64 / linux-x64 / linux-arm64 / windows-x64 五个平台的 `bb`，
-打包扩展 zip，校验 tag 与 `package.json`、`src/version.ts` 一致，生成 `SHA256SUMS.txt` 后发 Release。
+打包扩展 zip，校验 tag 与 `package.json`、`src/version.ts`、`extension/manifest.json` 一致，
+再对全部资产（含扩展 zip）生成 `SHA256SUMS.txt` 后发 Release。
 
 ```bash
 git tag v0.2.0 && git push origin v0.2.0

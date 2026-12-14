@@ -1,6 +1,7 @@
 node_modules/
 dist/
 dist-bin/
+artifacts/
 out/
 .DS_Store
 *.zip

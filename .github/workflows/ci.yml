@@ -21,6 +21,15 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Check versions agree
+        run: |
+          pkg=$(node -p "require('./package.json').version")
+          src=$(node -p "require('fs').readFileSync('src/version.ts','utf8').match(/\"([0-9.]+)\"/)[1]")
+          ext=$(node -p "require('./extension/manifest.json').version")
+          echo "package.json=$pkg src/version.ts=$src extension/manifest.json=$ext"
+          test "$pkg" = "$src" && test "$pkg" = "$ext"
+
       - run: npm run typecheck
       - run: npm run build
 
