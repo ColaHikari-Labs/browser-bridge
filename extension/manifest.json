@@ -1,7 +1,6 @@
 {
   "manifest_version": 3,
   "name": "Browser Bridge",
-  "version": "0.3.0",
   "description": "Exposes bookmarks/history/tabs/windows/downloads to the local browser-bridge CLI over WebSocket",
   "permissions": [
     "bookmarks",

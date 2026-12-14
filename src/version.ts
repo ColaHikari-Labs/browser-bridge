@@ -1,4 +1,5 @@
-// Single source of truth for the CLI/extension version.
-// Keep in sync with package.json and the release tag (CI checks both).
+// Version comes from package.json, the only place it is written down.
+// The extension manifest is stamped from the same value at build time.
+import pkg from "../package.json" with { type: "json" }
 
-export const VERSION = "0.3.0"
+export const VERSION: string = pkg.version

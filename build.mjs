@@ -3,7 +3,10 @@
 //   npm run watch   rebuild on change
 
 import { build, context } from 'esbuild';
-import { cpSync, rmSync } from 'node:fs';
+import { cpSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+
+// package.json is the only place the version is written down.
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 
 const COMMON = { bundle: true, target: ['chrome120'], outdir: 'dist', logLevel: 'info' };
 const OFFSCREEN = { ...COMMON, entryPoints: { offscreen: 'extension/offscreen.ts' }, format: 'esm' };
@@ -24,7 +27,11 @@ if (watch) {
   await build(BACKGROUND);
 }
 
-// Static files (not bundled)
-cpSync('extension/manifest.json', 'dist/manifest.json');
+// Static files (not bundled). The manifest is stamped with the package.json version.
+const { manifest_version, name, ...manifestRest } = JSON.parse(readFileSync('extension/manifest.json', 'utf8'));
+writeFileSync(
+  'dist/manifest.json',
+  `${JSON.stringify({ manifest_version, name, version, ...manifestRest }, null, 2)}\n`,
+);
 cpSync('extension/offscreen.html', 'dist/offscreen.html');
 console.log('[build] dist/ ready - load THIS directory in the browser (edge://extensions -> developer mode -> load unpacked)');

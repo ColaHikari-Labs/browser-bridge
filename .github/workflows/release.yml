@@ -79,18 +79,17 @@ jobs:
 
       - run: npm ci
 
-      - name: Check tag, package.json, src/version.ts and manifest.json agree
+      - name: Check tag and package.json agree
         run: |
           tag="${GITHUB_REF_NAME#v}"
           pkg=$(node -p "require('./package.json').version")
-          src=$(node -p "require('fs').readFileSync('src/version.ts','utf8').match(/\"([0-9.]+)\"/)[1]")
-          ext=$(node -p "require('./extension/manifest.json').version")
-          echo "tag=$tag package.json=$pkg src/version.ts=$src extension/manifest.json=$ext"
-          test "$tag" = "$pkg" && test "$tag" = "$src" && test "$tag" = "$ext"
+          echo "tag=$tag package.json=$pkg"
+          test "$tag" = "$pkg"
 
       - name: Build extension
         run: |
           npm run build
+          test "$(node -p "require('./dist/manifest.json').version")" = "$(node -p "require('./package.json').version")"
           cd dist && zip -qr "$GITHUB_WORKSPACE/browser-bridge-extension.zip" .
 
       - uses: actions/download-artifact@v4

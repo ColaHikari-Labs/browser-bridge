@@ -94,7 +94,7 @@ ID 类型：bookmarks 是字符串（`"5"`），tabs / windows / tabGroups / dow
 
 ```
 src/main.ts            统一入口：CLI / --serve-bridge（编译后 CLI 自举 bridge 用）
-src/version.ts         版本号单一来源（与 package.json、release tag 同步）
+src/version.ts         版本号读取入口（值来自 package.json，扩展 manifest 构建时盖上同一版本）
 src/bridge/            bridge（Effect）
   protocol.ts            线协议 Schema + 类型化错误（TaggedError → HTTP 状态码）
   ExtensionHub.ts        扩展连接管理、RPC 关联（Deferred + timeout）、FindMyWay 动态路由
@@ -146,11 +146,13 @@ node bb.mjs status    # 源码模式直跑，无需先编译
 
 推 `v*` tag 触发 `.github/workflows/release.yml`：矩阵编译
 darwin-arm64 / darwin-x64 / linux-x64 / linux-arm64 / windows-x64 五个平台的 `bb`，
-打包扩展 zip，校验 tag 与 `package.json`、`src/version.ts`、`extension/manifest.json` 一致，
+打包扩展 zip（版本号在构建时从 `package.json` 盖进 manifest），校验 tag 与 `package.json` 一致，
 再对全部资产（含扩展 zip）生成 `SHA256SUMS.txt` 后发 Release。
 
 ```bash
-git tag v0.3.0 && git push origin v0.3.0
+npm version 0.3.1 --no-git-tag-version   # 唯一需要改版本号的地方
+git commit -am "chore: bump version to 0.3.1"
+git tag v0.3.1 && git push origin main v0.3.1
 ```
 
 ## 排障
