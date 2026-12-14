@@ -150,7 +150,7 @@ darwin-arm64 / darwin-x64 / linux-x64 / linux-arm64 / windows-x64 五个平台�
 再对全部资产（含扩展 zip）生成 `SHA256SUMS.txt` 后发 Release。
 
 ```bash
-git tag v0.2.0 && git push origin v0.2.0
+git tag v0.3.0 && git push origin v0.3.0
 ```
 
 ## 排障
