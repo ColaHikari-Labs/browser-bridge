@@ -34,6 +34,6 @@ jobs:
       - name: Smoke test binary
         run: |
           ./out/bb --version
-          test "$(./out/bb --version)" = "bb $(node -p "require('./package.json').version")"
+          test "$(./out/bb --version)" = "bb v$(node -p "require('./package.json').version")"
           ./out/bb status | tee status.json
           grep -q '"ok": true' status.json
