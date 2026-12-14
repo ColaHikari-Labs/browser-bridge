@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-bin/
+out/
+.DS_Store
+*.zip
+*.tgz

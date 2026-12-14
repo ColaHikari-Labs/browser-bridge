@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Browser Bridge",
+  "version": "0.2.0",
+  "description": "Exposes bookmarks/history/tabs/windows/downloads to the local browser-bridge CLI over WebSocket",
+  "permissions": [
+    "bookmarks",
+    "history",
+    "tabs",
+    "tabGroups",
+    "downloads",
+    "topSites",
+    "offscreen",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Browser Bridge (reconnect)"
+  }
+}
